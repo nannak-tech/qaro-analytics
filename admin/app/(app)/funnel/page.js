@@ -22,6 +22,10 @@ const PRESETS = [
   { key: 'orders', label: 'Orders → paid', steps: DEFAULT_STEPS },
   { key: 'full', label: 'Full journey (garage)', steps: GARAGE_STEPS },
   { key: 'ondemand', label: 'On-demand', steps: 'app_open,cta:select_service,screen:checkout_ondemand,cta:place_order,order_placed,order_paid' },
+  // Unmet demand: sessions that reached on-demand checkout and were told "Service
+  // Not Available in This Area" (no slots for that address). No select_service
+  // step: most of the seven routes into checkout never fire it.
+  { key: 'unavailable', label: 'Not available (demand)', steps: 'app_open,screen:checkout_ondemand,screen:service_unavailable' },
   { key: 'discovery', label: 'Browse → contact', steps: 'screen:home,screenlike:listing,screen:provider_detail,call_click' },
   { key: 'auth', label: 'Login → verified', steps: 'screen:login,cta:send_otp,cta:verify_otp' },
 ];
@@ -42,6 +46,7 @@ const STEP_LABELS = {
   'cta:address_label': 'Address added',
   'screen:checkout_garage': 'Payment / review',
   'screen:checkout_ondemand': 'Payment / review',
+  'screen:service_unavailable': 'Service not available',
   'screen:add_card': 'Add card',
   'cta:card_saved': 'Card saved',
   'cta:place_order': 'Place order',
